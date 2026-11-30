@@ -27,7 +27,7 @@
       font-size: 16px;
       color: #1f2937;
       background: #f3f4f6;
-      transition: background-color 0.2s, color 0.2s;
+      transition: background-color 0.4s ease, color 0.4s ease;
     }
     html.dark body {
       background: #0a0c10;
@@ -38,7 +38,7 @@
       border-radius: 12px;
       border: 1px solid var(--t5-border);
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      transition: background-color 0.2s, border-color 0.2s;
+      transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
     }
     html.dark .card {
       background: #151820;
@@ -51,6 +51,7 @@
       color: #6b7280;
       letter-spacing: 0.01em;
       margin-bottom: 4px;
+      transition: color 0.35s ease;
     }
     html.dark .label {
       color: #94a3b8;
@@ -59,6 +60,7 @@
       font-size: 17px;
       font-weight: 500;
       color: #111;
+      transition: color 0.35s ease;
     }
     html.dark .value {
       color: #f8fafc;
@@ -81,6 +83,7 @@
       background: #ecfdf5;
       color: #166534;
       border: 1px solid #bbf7d0;
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
     }
     html.dark .ui-chip {
       background: #14532d;
@@ -89,6 +92,7 @@
     }
     input, select {
       font-size: 16px !important;
+      transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
     }
     input:focus, select:focus {
       outline: none;
@@ -116,6 +120,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
     html.dark .step-num {
       background: #e2e8f0;
@@ -128,6 +133,7 @@
     .logo-t5 {
       background: #111;
       color: #fff;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
     html.dark .logo-t5 {
       background: #f8fafc !important;
@@ -159,7 +165,7 @@
       border-radius: 9999px;
       background: #d1d5db;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.35s ease;
       border: none;
       padding: 0;
       flex-shrink: 0;
@@ -176,7 +182,7 @@
       border-radius: 50%;
       background: white;
       box-shadow: 0 1px 3px rgba(0,0,0,0.25);
-      transition: transform 0.2s;
+      transition: transform 0.35s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -188,6 +194,7 @@
       width: 12px;
       height: 12px;
       color: #6b7280;
+      transition: color 0.3s ease;
     }
     .theme-switch.on .knob svg {
       color: #16a34a;
