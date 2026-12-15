@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Database Condizionatori – Termocinque</title>
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="https://angelotermocinque-rgb.github.io/Dati-tecnici/favicon.png" type="image/png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-    }
+    tailwind.config = { darkMode: 'class' }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --t5-black: #111111;
@@ -29,10 +27,7 @@
       background: #f3f4f6;
       transition: background-color 0.4s ease, color 0.4s ease;
     }
-    html.dark body {
-      background: #0a0c10;
-      color: #f1f5f9;
-    }
+    html.dark body { background: #0a0c10; color: #f1f5f9; }
     .card {
       background: white;
       border-radius: 12px;
@@ -40,56 +35,19 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
       transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
     }
-    html.dark .card {
-      background: #151820;
-      border-color: #2a2f3a;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.5);
-    }
-    .label {
-      font-size: 13px;
-      font-weight: 500;
-      color: #6b7280;
-      letter-spacing: 0.01em;
-      margin-bottom: 4px;
-      transition: color 0.35s ease;
-    }
-    html.dark .label {
-      color: #94a3b8;
-    }
-    .value {
-      font-size: 17px;
-      font-weight: 500;
-      color: #111;
-      transition: color 0.35s ease;
-    }
-    html.dark .value {
-      color: #f8fafc;
-    }
-    .suggestion-item:hover, .suggestion-item.active {
-      background-color: #f0fdf4;
-    }
-    html.dark .suggestion-item:hover,
-    html.dark .suggestion-item.active {
-      background-color: #14532d;
-    }
+    html.dark .card { background: #151820; border-color: #2a2f3a; box-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+    .label { font-size: 13px; font-weight: 500; color: #6b7280; letter-spacing: 0.01em; margin-bottom: 4px; }
+    html.dark .label { color: #94a3b8; }
+    .value { font-size: 17px; font-weight: 500; color: #111; }
+    html.dark .value { color: #f8fafc; }
+    .suggestion-item:hover, .suggestion-item.active { background-color: #f0fdf4; }
+    html.dark .suggestion-item:hover, html.dark .suggestion-item.active { background-color: #14532d; }
     .ui-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 9999px;
-      font-size: 14px;
-      font-weight: 500;
-      background: #ecfdf5;
-      color: #166534;
-      border: 1px solid #bbf7d0;
-      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 9999px; font-size: 14px; font-weight: 500;
+      background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0;
     }
-    html.dark .ui-chip {
-      background: #14532d;
-      color: #86efac;
-      border-color: #166534;
-    }
+    html.dark .ui-chip { background: #14532d; color: #86efac; border-color: #166534; }
     input, select {
       font-size: 16px !important;
       transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
@@ -99,48 +57,25 @@
       border-color: #16a34a;
       box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
     }
-    html.dark input,
-    html.dark select {
+    html.dark input, html.dark select {
       background: #0d0f14;
       border-color: #3a4050;
       color: #f1f5f9;
     }
-    html.dark input::placeholder,
-    html.dark select::placeholder {
-      color: #64748b;
-    }
+    html.dark input::placeholder, html.dark select::placeholder { color: #64748b; }
     .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #111;
-      color: white;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #111; color: white; font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
     }
-    html.dark .step-num {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
+    html.dark .step-num { background: #e2e8f0; color: #0f172a; }
 
-    /* ===== DARK MODE HIGH CONTRAST ===== */
+    /* Dark mode overrides */
     html.dark .bg-white { background-color: #151820 !important; }
     html.dark .bg-gray-50 { background-color: #0d0f14 !important; }
-    .logo-t5 {
-      background: #111;
-      color: #fff;
-      transition: background-color 0.35s ease, color 0.35s ease;
-    }
-    html.dark .logo-t5 {
-      background: #f8fafc !important;
-      color: #0f172a !important;
-    }
-    html.dark .border-gray-100,
-    html.dark .border-gray-200 { border-color: #2a2f3a !important; }
+    .logo-t5 { background: #111; color: #fff; }
+    html.dark .logo-t5 { background: #f8fafc !important; color: #0f172a !important; }
+    html.dark .border-gray-100, html.dark .border-gray-200 { border-color: #2a2f3a !important; }
     html.dark .text-gray-900 { color: #f8fafc !important; }
     html.dark .text-gray-700 { color: #e2e8f0 !important; }
     html.dark .text-gray-600 { color: #cbd5e1 !important; }
@@ -148,63 +83,32 @@
     html.dark .text-gray-400 { color: #64748b !important; }
     html.dark .hover\:bg-gray-50:hover { background-color: #1e2330 !important; }
     html.dark .hover\:bg-gray-100:hover { background-color: #1e2330 !important; }
-    html.dark .hover\:bg-gray-800:hover { background-color: #1e2330 !important; }
-    html.dark .hover\:text-black:hover { color: #fff !important; }
     html.dark .bg-emerald-50 { background-color: #052e16 !important; }
     html.dark .border-emerald-100 { border-color: #166534 !important; }
     html.dark .text-emerald-700 { color: #4ade80 !important; }
     html.dark .text-emerald-900 { color: #bbf7d0 !important; }
     html.dark .hover\:bg-emerald-100:hover { background-color: #14532d !important; }
-    html.dark .hover\:text-emerald-900:hover { color: #dcfce7 !important; }
 
-    /* ===== SWITCH ===== */
     .theme-switch {
-      position: relative;
-      width: 48px;
-      height: 26px;
-      border-radius: 9999px;
-      background: #d1d5db;
-      cursor: pointer;
-      transition: background 0.35s ease;
-      border: none;
-      padding: 0;
-      flex-shrink: 0;
+      position: relative; width: 48px; height: 26px; border-radius: 9999px;
+      background: #d1d5db; cursor: pointer; transition: background 0.35s ease;
+      border: none; padding: 0; flex-shrink: 0;
     }
-    .theme-switch.on {
-      background: #16a34a;
-    }
+    .theme-switch.on { background: #16a34a; }
     .theme-switch .knob {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: white;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
-      transition: transform 0.35s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+      border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      transition: transform 0.35s ease; display: flex; align-items: center; justify-content: center;
     }
-    .theme-switch.on .knob {
-      transform: translateX(22px);
-    }
-    .theme-switch .knob svg {
-      width: 12px;
-      height: 12px;
-      color: #6b7280;
-      transition: color 0.3s ease;
-    }
-    .theme-switch.on .knob svg {
-      color: #16a34a;
-    }
-    html.dark .theme-switch {
-      background: #3a4050;
-    }
-    html.dark .theme-switch.on {
-      background: #16a34a;
-    }
+    .theme-switch.on .knob { transform: translateX(22px); }
+    .theme-switch .knob svg { width: 12px; height: 12px; color: #6b7280; }
+    .theme-switch.on .knob svg { color: #16a34a; }
+    html.dark .theme-switch { background: #3a4050; }
+    html.dark .theme-switch.on { background: #16a34a; }
+
+    /* Form styles */
+    .form-section { border-bottom: 1px solid #e5e7eb; padding-bottom: 1.25rem; margin-bottom: 1.25rem; }
+    html.dark .form-section { border-color: #2a2f3a; }
   </style>
 </head>
 <body class="min-h-screen">
@@ -220,16 +124,15 @@
         </div>
       </div>
       <div class="flex items-center gap-4">
-        <!-- Theme switch -->
         <div class="flex items-center gap-2">
           <span class="text-xs text-gray-500 hidden sm:inline">Notte</span>
           <button id="btnTheme" type="button" class="theme-switch" title="Modalità notte" aria-label="Attiva modalità notte">
             <span class="knob">
               <svg id="iconMoon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
               </svg>
               <svg id="iconSun" class="hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
               </svg>
             </span>
           </button>
@@ -248,10 +151,9 @@
         <h1 class="text-2xl font-semibold text-gray-900 tracking-tight">Ricerca dati tecnici</h1>
         <p class="text-gray-500 mt-1.5 text-[15px]">Seleziona l’unità esterna (e le unità interne se previste)</p>
       </div>
-      <button id="btnHelpUser" type="button" title="Come funziona"
-              class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+      <button id="btnHelpUser" type="button" title="Come funziona" class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
         Guida
       </button>
@@ -263,18 +165,13 @@
         <div class="step-num">1</div>
         <h2 class="font-semibold text-gray-900 text-[17px]">Unità Esterna</h2>
       </div>
-
       <div class="relative">
-        <input id="searchEsterna" type="text"
-               placeholder="Cerca marca o modello (es. 2MXF40, Daikin…)"
-               class="w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white transition"
-               autocomplete="off" disabled />
+        <input id="searchEsterna" type="text" placeholder="Cerca marca o modello (es. 2MXF40, Daikin…)" class="w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white transition" autocomplete="off">
         <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
         </svg>
         <div id="suggestionsEsterna" class="absolute z-30 w-full mt-1.5 bg-white border border-gray-200 rounded-xl shadow-lg hidden max-h-64 overflow-y-auto"></div>
       </div>
-
       <div id="selectedEsterna" class="hidden mt-4 p-4 bg-emerald-50 border border-emerald-100 rounded-xl flex items-center justify-between">
         <div>
           <div class="text-xs font-medium text-emerald-700 uppercase tracking-wide">Selezionata</div>
@@ -292,15 +189,11 @@
         <div class="step-num">2</div>
         <h2 class="font-semibold text-gray-900 text-[17px]">Unità Interne <span class="text-gray-400 font-normal text-[15px]">(fino a 5)</span></h2>
       </div>
-
       <div id="uiChips" class="flex flex-wrap gap-2 mb-4 min-h-[36px]"></div>
-
       <div id="internaInputWrap" class="relative">
-        <input id="searchInterna" type="text" placeholder="Aggiungi unità interna…"
-               class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white transition"
-               autocomplete="off" disabled />
+        <input id="searchInterna" type="text" placeholder="Aggiungi unità interna…" class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white transition" autocomplete="off" disabled>
         <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
         </svg>
         <div id="suggestionsInterna" class="absolute z-30 w-full mt-1.5 bg-white border border-gray-200 rounded-xl shadow-lg hidden max-h-52 overflow-y-auto"></div>
       </div>
@@ -308,7 +201,7 @@
     </div>
 
     <!-- RISULTATO -->
-    <div id="resultCard" class="hidden card overflow-hidden">
+    <div id="resultCard" class="hidden card overflow-hidden mb-5">
       <div class="bg-black text-white px-6 py-5">
         <div class="text-xs font-medium text-gray-400 uppercase tracking-wider" id="resSubtitle">Combinazione trovata</div>
         <div id="resTitle" class="text-xl font-semibold mt-1 tracking-tight"></div>
@@ -367,6 +260,16 @@
           <div id="resSup" class="value"></div>
         </div>
       </div>
+
+      <!-- PULSANTE PREPARA EMAIL -->
+      <div class="px-6 pb-6">
+        <button id="btnPreparaEmail" class="w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl transition flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          Prepara email documentazione Enea
+        </button>
+      </div>
     </div>
 
     <div id="noResult" class="hidden text-center py-12">
@@ -377,7 +280,7 @@
   </main>
 
   <!-- LOADING OVERLAY -->
-  <div id="loadingOverlay" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 backdrop-blur-[2px]">
+  <div id="loadingOverlay" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 backdrop-blur-[2px] hidden" style="display: none;">
     <div class="card px-10 py-9 flex flex-col items-center gap-5 min-w-[280px] shadow-2xl">
       <div class="w-11 h-11 border-[3px] border-gray-200 border-t-black rounded-full animate-spin dark:border-[#2a2f3a] dark:border-t-white"></div>
       <div class="text-center">
@@ -390,12 +293,135 @@
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-6 right-6 bg-black text-white px-5 py-3.5 rounded-xl shadow-lg text-[15px] hidden z-50"></div>
 
+  <!-- ===================== MODAL FORM ENEA ===================== -->
+  <div id="modalEnea" class="fixed inset-0 bg-black/50 z-[70] hidden overflow-y-auto backdrop-blur-sm">
+    <div class="min-h-screen flex items-start justify-center p-4 py-10">
+      <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl">
+        <div class="px-7 py-5 border-b border-gray-100 flex items-center justify-between">
+          <h2 class="text-xl font-semibold text-gray-900">Documentazione ENEA – Dati cliente</h2>
+          <button id="btnCloseEnea" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-2xl text-gray-400 hover:text-gray-700 transition">×</button>
+        </div>
+
+        <div class="p-7 max-h-[78vh] overflow-y-auto space-y-6">
+
+          <!-- Dati anagrafici -->
+          <div class="form-section">
+            <h3 class="font-semibold text-gray-900 mb-4">Dati anagrafici</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="label">Codice Fiscale *</div>
+                <input id="eneaCF" type="text" maxlength="16" placeholder="RSSMRA80A01H501U" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50 uppercase" autocomplete="off">
+                <p id="cfHint" class="text-xs text-gray-400 mt-1">Inserendo il CF vengono compilati data e luogo di nascita</p>
+              </div>
+              <div></div>
+              <div>
+                <div class="label">Cognome *</div>
+                <input id="eneaCognome" type="text" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+              <div>
+                <div class="label">Nome *</div>
+                <input id="eneaNome" type="text" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+              <div>
+                <div class="label">Luogo di nascita *</div>
+                <input id="eneaLuogoNascita" type="text" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+              <div>
+                <div class="label">Provincia nascita</div>
+                <input id="eneaProvNascita" type="text" maxlength="2" placeholder="RA" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50 uppercase">
+              </div>
+              <div>
+                <div class="label">Data di nascita *</div>
+                <input id="eneaDataNascita" type="date" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+            </div>
+          </div>
+
+          <!-- Residenza -->
+          <div class="form-section">
+            <h3 class="font-semibold text-gray-900 mb-4">Residenza</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <div class="label">Città / Comune *</div>
+                <input id="eneaResidenzaCitta" type="text" placeholder="ANCONA (AN)" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+              <div class="sm:col-span-2">
+                <div class="label">Via e numero civico *</div>
+                <input id="eneaResidenzaVia" type="text" placeholder="VIA MONTEGRAPPA, 10" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+            </div>
+          </div>
+
+          <!-- Immobile -->
+          <div class="form-section">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold text-gray-900">Unità immobiliare destinazione dei lavori</h3>
+              <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+                <input id="eneaStessoIndirizzo" type="checkbox" class="w-4 h-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                Stesso indirizzo della residenza
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <div class="label">Città / Comune *</div>
+                <input id="eneaImmobileCitta" type="text" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+              <div class="sm:col-span-2">
+                <div class="label">Via e numero civico *</div>
+                <input id="eneaImmobileVia" type="text" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+              <div>
+                <div class="label">Foglio *</div>
+                <input id="eneaFoglio" type="text" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+              <div>
+                <div class="label">Particella *</div>
+                <input id="eneaParticella" type="text" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+              <div>
+                <div class="label">Subalterno *</div>
+                <input id="eneaSubalterno" type="text" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+            </div>
+          </div>
+
+          <!-- Lavori -->
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-4">Date lavori</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="label">Data inizio lavori *</div>
+                <input id="eneaDataInizio" type="date" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+              <div>
+                <div class="label">Data fine lavori *</div>
+                <input id="eneaDataFine" type="date" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-gray-50">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="px-7 py-5 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
+          <button id="btnGeneraEnea" class="flex-1 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            Prepara email e genera file
+          </button>
+          <button id="btnAnnullaEnea" class="px-6 py-3.5 rounded-xl border border-gray-200 font-medium text-gray-700 hover:bg-gray-50 transition">
+            Annulla
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL LOGIN -->
   <div id="modalLogin" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
     <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-7">
       <h2 class="text-xl font-semibold text-gray-900 mb-5">Accesso Admin</h2>
-      <input id="adminPassword" type="password" placeholder="Password"
-             class="w-full border border-gray-200 rounded-xl px-4 py-3.5 mb-5 bg-gray-50" />
+      <input id="adminPassword" type="password" placeholder="Password" class="w-full border border-gray-200 rounded-xl px-4 py-3.5 mb-5 bg-gray-50">
       <div class="flex gap-3">
         <button id="btnLoginCancel" class="flex-1 py-3 rounded-xl border border-gray-200 font-medium text-gray-700 hover:bg-gray-50 transition">Annulla</button>
         <button id="btnLoginConfirm" class="flex-1 py-3 rounded-xl bg-black text-white font-medium hover:bg-gray-800 transition">Entra</button>
@@ -404,42 +430,24 @@
     </div>
   </div>
 
-  <!-- MODAL ADMIN -->
+  <!-- MODAL ADMIN (semplificato - mantiene la struttura originale) -->
   <div id="modalAdmin" class="fixed inset-0 bg-black/50 z-50 hidden overflow-y-auto backdrop-blur-sm">
     <div class="min-h-screen flex items-start justify-center p-4 py-10">
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-4xl">
         <div class="px-7 py-5 border-b border-gray-100 flex items-center justify-between gap-3">
           <h2 class="text-xl font-semibold text-gray-900">Gestione Database</h2>
-          <div class="flex items-center gap-2">
-            <button id="btnHelpAdmin" type="button" title="Documentazione tecnica"
-                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-              </svg>
-              Docs tecniche
-            </button>
-            <button id="btnCloseAdmin" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-2xl text-gray-400 hover:text-gray-700 transition">&times;</button>
-          </div>
+          <button id="btnCloseAdmin" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-2xl text-gray-400 hover:text-gray-700 transition">×</button>
         </div>
-
         <div class="p-7">
-          <!-- Link foglio Google -->
           <div class="mb-6 p-4 bg-gray-50 rounded-xl border border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <div class="text-sm font-medium text-gray-700">Foglio Google collegato</div>
               <div class="text-xs text-gray-400 mt-0.5">Modifica direttamente Unita_Esterne e Combinazioni</div>
             </div>
-            <a href="https://docs.google.com/spreadsheets/d/1oTaDBxl2Ag34z9xCE7DCjwxtTgkFsQY9Lb86Mxx3uAY/edit?usp=sharing"
-               target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 px-4 py-2.5 bg-black text-white rounded-xl text-sm font-medium hover:bg-gray-800 transition shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-              </svg>
+            <a href="https://docs.google.com/spreadsheets/d/1oTaDBxl2Ag34z9xCE7DCjwxtTgkFsQY9Lb86Mxx3uAY/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-black text-white rounded-xl text-sm font-medium hover:bg-gray-800 transition shrink-0">
               Apri foglio Google
             </a>
           </div>
-
-          <!-- Stats -->
           <div class="grid grid-cols-2 gap-4 mb-8">
             <div class="p-5 bg-gray-50 rounded-xl">
               <div class="text-sm text-gray-500 font-medium">Unità Esterne</div>
@@ -450,94 +458,9 @@
               <div id="countComb" class="text-3xl font-semibold text-gray-900 mt-1">—</div>
             </div>
           </div>
-
-          <div class="flex flex-wrap gap-3 mb-8">
-            <button id="btnShowAdd" class="px-5 py-2.5 bg-black text-white rounded-xl text-[15px] font-medium hover:bg-gray-800 transition">
-              + Nuova combinazione
-            </button>
-            <button id="btnRefreshAdmin" class="px-5 py-2.5 border border-gray-200 rounded-xl text-[15px] font-medium hover:bg-gray-50 transition">
-              Aggiorna dati
-            </button>
-          </div>
-
-          <!-- FORM NUOVA COMBINAZIONE -->
-          <div id="formAdd" class="hidden mb-8 p-6 bg-gray-50 rounded-2xl border border-gray-100">
-            <h3 class="font-semibold text-gray-900 text-lg mb-5">Nuova combinazione</h3>
-
-            <!-- Esterna -->
-            <div class="mb-5">
-              <div class="label">Unità Esterna *</div>
-              <div class="relative">
-                <input id="addEsternaSearch" type="text" placeholder="Cerca unità esterna…"
-                       class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white" autocomplete="off" />
-                <div id="addEsternaSuggestions" class="absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg hidden max-h-48 overflow-y-auto"></div>
-              </div>
-              <div id="addSelectedEsterna" class="hidden mt-2 text-[15px] font-medium text-emerald-700"></div>
-            </div>
-
-            <!-- Interne -->
-            <div class="mb-5">
-              <div class="label">Unità Interne (fino a 5 · lascia vuoto se solo esterna)</div>
-              <div id="addUiChips" class="flex flex-wrap gap-2 mb-2 min-h-[32px]"></div>
-              <input id="addInternaInput" type="text" placeholder="Scrivi modello unità interna e premi Invio"
-                     class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white" />
-            </div>
-
-            <!-- Dati tecnici -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-5">
-              <div>
-                <div class="label">Potenza riscaldamento</div>
-                <input id="addPotenza" type="number" step="0.01" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-white" />
-              </div>
-              <div>
-                <div class="label">COP</div>
-                <input id="addCop" type="number" step="0.01" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-white" />
-              </div>
-              <div>
-                <div class="label">EER</div>
-                <input id="addEer" type="number" step="0.01" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-white" />
-              </div>
-              <div>
-                <div class="label">SCOP</div>
-                <input id="addScop" type="number" step="0.01" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-white" />
-              </div>
-              <div>
-                <div class="label">SEER</div>
-                <input id="addSeer" type="number" step="0.01" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-white" />
-              </div>
-              <div>
-                <div class="label">Superficie utile</div>
-                <input id="addSup" type="number" step="0.01" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-white" />
-              </div>
-              <div>
-                <div class="label">Denominazione</div>
-                <input id="addDenom" type="text" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-white" placeholder="es. Split/Multisplit" />
-              </div>
-              <div>
-                <div class="label">Inverter</div>
-                <select id="addInverter" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-white">
-                  <option value="Si">Si</option>
-                  <option value="No">No</option>
-                </select>
-              </div>
-              <div>
-                <div class="label">Reversibile</div>
-                <select id="addReversibile" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 bg-white">
-                  <option value="Si">Si</option>
-                  <option value="No">No</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="flex gap-3">
-              <button id="btnSaveModel" class="px-6 py-2.5 bg-black text-white rounded-xl font-medium hover:bg-gray-800 transition">Salva</button>
-              <button id="btnCancelAdd" class="px-6 py-2.5 border border-gray-200 rounded-xl font-medium hover:bg-gray-50 transition">Annulla</button>
-            </div>
-          </div>
-
-          <p class="text-sm text-gray-400">
-            Per modificare unità esterne (gas e quantità) usa direttamente il foglio Google <strong>Unita_Esterne</strong>.
-          </p>
+          <button id="btnRefreshAdmin" class="px-5 py-2.5 border border-gray-200 rounded-xl text-[15px] font-medium hover:bg-gray-50 transition">
+            Aggiorna dati
+          </button>
         </div>
       </div>
     </div>
@@ -549,27 +472,20 @@
       <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg">
         <div class="px-7 py-5 border-b border-gray-100 flex items-center justify-between">
           <h2 class="text-xl font-semibold text-gray-900">Come usare il portale</h2>
-          <button id="btnCloseHelpUser" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-2xl text-gray-400 hover:text-gray-700 transition">&times;</button>
+          <button id="btnCloseHelpUser" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-2xl text-gray-400 hover:text-gray-700 transition">×</button>
         </div>
         <div class="p-7 space-y-5 text-[15px] text-gray-700 leading-relaxed">
           <div>
             <div class="font-semibold text-gray-900 mb-1">1. Cerca l’unità esterna</div>
-            <p class="text-gray-600">Scrivi marca o modello nella casella di ricerca e seleziona l’unità dall’elenco. Appare subito la tipologia e la quantità di gas.</p>
+            <p class="text-gray-600">Scrivi marca o modello e seleziona dall’elenco.</p>
           </div>
           <div>
             <div class="font-semibold text-gray-900 mb-1">2. Aggiungi le unità interne (se previste)</div>
-            <p class="text-gray-600">Se l’unità esterna prevede combinazioni con interne, puoi aggiungerle una alla volta. Puoi scegliere solo le unità che appartengono alla <strong>stessa combinazione</strong> registrata: non è possibile mischiare interne di combinazioni diverse.</p>
+            <p class="text-gray-600">Le unità interne devono appartenere alla stessa combinazione registrata.</p>
           </div>
           <div>
-            <div class="font-semibold text-gray-900 mb-1">3. Leggi i dati tecnici</div>
-            <p class="text-gray-600">Con la sola esterna vedi gas e quantità. Con la combinazione completa vedi anche potenza, COP, EER, SCOP, SEER e gli altri dati.</p>
-          </div>
-          <div>
-            <div class="font-semibold text-gray-900 mb-1">4. Modalità notte</div>
-            <p class="text-gray-600">Usa lo switch in alto a destra per passare al tema scuro. La preferenza viene ricordata.</p>
-          </div>
-          <div class="pt-2 border-t border-gray-100 text-sm text-gray-500">
-            I dati vengono aggiornati automaticamente quando torni sulla pagina o riprendi a cercare. Non serve ricaricare il browser dopo modifiche al foglio Google.
+            <div class="font-semibold text-gray-900 mb-1">3. Prepara documentazione ENEA</div>
+            <p class="text-gray-600">Dopo aver trovato la combinazione, usa il pulsante verde per generare Atto di notorietà + dichiarazione del costruttore e aprire Outlook.</p>
           </div>
         </div>
         <div class="px-7 pb-6">
@@ -579,110 +495,19 @@
     </div>
   </div>
 
-  <!-- MODAL DOCS TECNICHE ADMIN -->
-  <div id="modalHelpAdmin" class="fixed inset-0 bg-black/50 z-[60] hidden overflow-y-auto backdrop-blur-sm">
-    <div class="min-h-screen flex items-start justify-center p-4 py-10">
-      <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl">
-        <div class="px-7 py-5 border-b border-gray-100 flex items-center justify-between">
-          <h2 class="text-xl font-semibold text-gray-900">Documentazione tecnica</h2>
-          <button id="btnCloseHelpAdmin" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center text-2xl text-gray-400 hover:text-gray-700 transition">&times;</button>
-        </div>
-        <div class="p-7 space-y-6 text-[14px] text-gray-700 leading-relaxed max-h-[70vh] overflow-y-auto">
-
-          <section>
-            <h3 class="font-semibold text-gray-900 text-[15px] mb-2">Architettura</h3>
-            <ul class="list-disc pl-5 space-y-1 text-gray-600">
-              <li>Frontend: singolo file <code class="text-xs bg-gray-100 px-1 rounded">index.html</code> (HTML + Tailwind CDN + JS vanilla).</li>
-              <li>Backend dati: Google Apps Script esposto come Web App (<code class="text-xs bg-gray-100 px-1 rounded">API_URL</code>).</li>
-              <li>Storage: Google Sheet con due fogli principali — <strong>Unita_Esterne</strong> e <strong>Combinazioni</strong>.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h3 class="font-semibold text-gray-900 text-[15px] mb-2">Foglio Unita_Esterne</h3>
-            <p class="text-gray-600 mb-1">Una riga = un’unità esterna. Campi usati dal portale:</p>
-            <ul class="list-disc pl-5 space-y-1 text-gray-600">
-              <li><strong>Marca</strong>, <strong>Unità Esterna</strong> — chiave di ricerca e collegamento.</li>
-              <li><strong>Tipologia gas</strong>, <strong>Quantitativo gas</strong> — mostrati sempre dopo la selezione dell’esterna.</li>
-            </ul>
-            <p class="text-gray-500 text-sm mt-2">Gas e quantità si modificano solo da questo foglio (non dal form Admin).</p>
-          </section>
-
-          <section>
-            <h3 class="font-semibold text-gray-900 text-[15px] mb-2">Foglio Combinazioni</h3>
-            <p class="text-gray-600 mb-1">Una riga = una combinazione valida e atomica.</p>
-            <ul class="list-disc pl-5 space-y-1 text-gray-600">
-              <li>Chiave: <strong>Marca</strong> + <strong>Unità Esterna</strong> (+ UI1…UI5 se presenti).</li>
-              <li>UI1–UI5 vuote = combinazione “solo esterna” (dati tecnici senza interne).</li>
-              <li>Dati tecnici: Potenza riscaldamento, COP, EER, SCOP, SEER, Denominazione, Inverter, Reversibile, Superficie utile.</li>
-            </ul>
-            <p class="text-gray-500 text-sm mt-2"><strong>Regola fondamentale:</strong> le unità interne di righe diverse non sono abbinabili. Il portale propone solo UI presenti nella stessa riga, filtrando in base a quelle già selezionate.</p>
-          </section>
-
-          <section>
-            <h3 class="font-semibold text-gray-900 text-[15px] mb-2">Logica di ricerca (frontend)</h3>
-            <ol class="list-decimal pl-5 space-y-1 text-gray-600">
-              <li>Selezione esterna → se esistono combinazioni con almeno una UI valorizzata, si attiva lo step interne; altrimenti si cerca la riga “solo esterna” e si mostrano i dati tecnici completi.</li>
-              <li>Con interne possibili ma nessuna ancora scelta → solo gas/quantità da Unita_Esterne.</li>
-              <li>UI compatibili = quelle di righe che contengono già tutte le UI selezionate.</li>
-              <li>Se non restano UI compatibili, il campo “Aggiungi interna” viene nascosto.</li>
-              <li>Match finale: confronto multiset delle UI (ordine irrilevante, case-insensitive).</li>
-            </ol>
-          </section>
-
-          <section>
-            <h3 class="font-semibold text-gray-900 text-[15px] mb-2">API Apps Script (azioni)</h3>
-            <ul class="list-disc pl-5 space-y-1 text-gray-600">
-              <li><code class="text-xs bg-gray-100 px-1 rounded">get</code> — restituisce { esterne, combinazioni }.</li>
-              <li><code class="text-xs bg-gray-100 px-1 rounded">saveCombinazione</code> — inserisce (password richiesta); se esiste già risponde con conflict.</li>
-              <li><code class="text-xs bg-gray-100 px-1 rounded">overwriteCombinazione</code> — sovrascrive riga esistente (password + rowIndex).</li>
-            </ul>
-          </section>
-
-          <section>
-            <h3 class="font-semibold text-gray-900 text-[15px] mb-2">Refresh dati</h3>
-            <ul class="list-disc pl-5 space-y-1 text-gray-600">
-              <li>Caricamento iniziale con overlay a tutto schermo.</li>
-              <li>Ricarica silenziosa se i dati hanno più di 30 secondi: al focus sulla ricerca, a ogni digitazione (se stale), e al ritorno sulla scheda del browser (<code class="text-xs bg-gray-100 px-1 rounded">visibilitychange</code>).</li>
-              <li>In Admin: pulsante “Aggiorna dati”.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h3 class="font-semibold text-gray-900 text-[15px] mb-2">Admin – form nuova combinazione</h3>
-            <p class="text-gray-600">Permette di salvare una combinazione (anche senza interne). Le UI si aggiungono a mano (Invio). Conflitti: conferma di sovrascrittura. Password inviata a ogni write; validazione lato Apps Script.</p>
-          </section>
-
-          <section>
-            <h3 class="font-semibold text-gray-900 text-[15px] mb-2">Manutenzione / evoluzioni tipiche</h3>
-            <ul class="list-disc pl-5 space-y-1 text-gray-600">
-              <li>Nuovi campi tecnici → aggiungere colonna nel foglio Combinazioni, campo in showFullResult e nel form Admin, e gestirli nello script Google.</li>
-              <li>Cambio URL sheet o deploy script → aggiornare <code class="text-xs bg-gray-100 px-1 rounded">API_URL</code> / <code class="text-xs bg-gray-100 px-1 rounded">SHEET_URL</code> in cima allo script.</li>
-              <li>Tema: classe <code class="text-xs bg-gray-100 px-1 rounded">dark</code> su <code class="text-xs bg-gray-100 px-1 rounded">html</code>, preferenza in localStorage chiave <code class="text-xs bg-gray-100 px-1 rounded">t5-theme</code>.</li>
-            </ul>
-          </section>
-
-        </div>
-        <div class="px-7 py-4 border-t border-gray-100">
-          <button id="btnCloseHelpAdmin2" class="w-full py-3 rounded-xl bg-black text-white font-medium hover:bg-gray-800 transition">Chiudi</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzcoL_Fn0v5EkDrez9SD9h3bPkVwXxUxhbm0gsyN6y6Kzas4nyEofmWeHsFThjzJWEC/exec";
-    const SHEET_URL = "https://docs.google.com/spreadsheets/d/1oTaDBxl2Ag34z9xCE7DCjwxtTgkFsQY9Lb86Mxx3uAY/edit?usp=sharing";
+    const GITHUB_REPO = "angelotermocinque-rgb/Dati-tecnici";
+    const GITHUB_DOCS_PATH = "documenti";
+
     let esterne = [];
     let combinazioni = [];
     let selectedEsterna = null;
     let selectedUIs = [];
-    let addSelectedEsterna = null;
-    let addUIs = [];
     let ADMIN_PASSWORD = "";
-    let hasInternalOptions = false; // true se esistono combinazioni con UI per l'esterna selezionata
+    let hasInternalOptions = false;
     let lastLoadedAt = 0;
-    const REFRESH_AFTER_MS = 30 * 1000; // ricarica se i dati hanno più di 30 secondi
+    const REFRESH_AFTER_MS = 30 * 1000;
 
     // ===== DARK MODE =====
     function applyTheme(isDark) {
@@ -714,7 +539,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 2800);
+      setTimeout(() => t.classList.add("hidden"), 3200);
     }
 
     function esc(s) { return String(s || "").replace(/"/g, "&quot;"); }
@@ -766,25 +591,21 @@
       }
     }
 
-    // Ricarica silenziosa se i dati sono vecchi (utile dopo modifiche al foglio Google)
     async function refreshIfStale() {
       if (Date.now() - lastLoadedAt < REFRESH_AFTER_MS) return;
       await loadData(false);
     }
 
-    // Restituisce le combinazioni per una data esterna
     function combForEsterna(e) {
       return combinazioni.filter(c =>
         c["Marca"] === e["Marca"] && c["Unità Esterna"] === e["Unità Esterna"]
       );
     }
 
-    // True se la combinazione ha almeno una UI valorizzata
     function hasAnyUI(c) {
       return ["UI1","UI2","UI3","UI4","UI5"].some(k => String(c[k]||"").trim());
     }
 
-    // Trova la combinazione "solo esterna" (nessuna UI)
     function findSoloCombinazione(e) {
       return combForEsterna(e).find(c => !hasAnyUI(c)) || null;
     }
@@ -829,7 +650,6 @@
       document.getElementById("selectedEsterna").classList.remove("hidden");
       document.getElementById("selEsternaText").textContent = `${e["Marca"]} ${e["Unità Esterna"]}`;
 
-      // Controlla se esistono combinazioni con unità interne
       const combs = combForEsterna(e);
       hasInternalOptions = combs.some(hasAnyUI);
 
@@ -838,12 +658,10 @@
       const hint = document.getElementById("step2Hint");
 
       if (hasInternalOptions) {
-        // Ci sono combinazioni multi-split → abilita step 2
         step2.classList.remove("opacity-40", "pointer-events-none", "hidden");
         searchInterna.disabled = false;
         hint.textContent = "Le unità interne devono appartenere alla stessa combinazione del foglio. Senza interne vedi solo gas e quantità.";
       } else {
-        // Solo esterna (o nessuna combinazione con UI) → nascondi/disabilita step 2
         step2.classList.add("opacity-40", "pointer-events-none");
         searchInterna.disabled = true;
         hint.textContent = "Questa unità esterna non prevede unità interne.";
@@ -869,7 +687,6 @@
     });
 
     // ===== UNITÀ INTERNE =====
-    // Solo UI presenti nelle STESSE righe di Combinazioni compatibili con quelle già scelte
     function getCompatibleUIs() {
       if (!selectedEsterna) return [];
       const selectedLower = selectedUIs.map(s => s.trim().toLowerCase());
@@ -880,7 +697,6 @@
           const rowUIs = ["UI1","UI2","UI3","UI4","UI5"]
             .map(k => String(c[k]||"").trim()).filter(Boolean);
           const rowLower = rowUIs.map(s => s.toLowerCase());
-          // La riga deve contenere TUTTE le UI già selezionate
           const compatible = selectedLower.every(sel => rowLower.includes(sel));
           if (!compatible) return;
           rowUIs.forEach(ui => {
@@ -932,7 +748,6 @@
       tryFindCombination();
     };
 
-    // Nasconde il campo aggiungi se non ci sono altre UI compatibili con la selezione attuale
     function updateInternaInputVisibility() {
       const wrap = document.getElementById("internaInputWrap");
       const hint = document.getElementById("step2Hint");
@@ -958,26 +773,18 @@
       document.getElementById("noResult").classList.add("hidden");
       if (!selectedEsterna) return;
 
-      // Caso A: nessuna opzione di interne (solo esterna nel foglio Combinazioni)
       if (!hasInternalOptions) {
         const solo = findSoloCombinazione(selectedEsterna);
-        if (solo) {
-          showFullResult(solo, []); // dati tecnici da Combinazioni + gas da Unita_Esterne
-        } else {
-          // Nessuna riga in Combinazioni → mostra almeno gas/qty
-          showPartialResult(selectedEsterna);
-        }
+        if (solo) showFullResult(solo, []);
+        else showPartialResult(selectedEsterna);
         return;
       }
 
-      // Caso B: esistono combinazioni con interne
       if (selectedUIs.length === 0) {
-        // Nessuna interna selezionata → solo gas/qty
         showPartialResult(selectedEsterna);
         return;
       }
 
-      // Cerca match esatto delle UI
       const selectedSorted = [...selectedUIs].map(s => s.trim().toLowerCase()).sort().join("|");
       const match = combForEsterna(selectedEsterna).find(c => {
         const combUIs = ["UI1","UI2","UI3","UI4","UI5"]
@@ -1032,6 +839,417 @@
       if (isSolo) document.getElementById("fieldInterne").style.display = "none";
     }
 
+    // ===== CODICE FISCALE PARSER =====
+    function parseCodiceFiscale(cf) {
+      cf = (cf || "").toUpperCase().replace(/\s/g, "");
+      if (cf.length !== 16) return null;
+
+      const months = { A:1, B:2, C:3, D:4, E:5, H:6, L:7, M:8, P:9, R:10, S:11, T:12 };
+      const yearCode = parseInt(cf.substring(6, 8), 10);
+      const monthLetter = cf.charAt(8);
+      let day = parseInt(cf.substring(9, 11), 10);
+
+      if (!months[monthLetter] || isNaN(day)) return null;
+
+      const sex = day > 40 ? "F" : "M";
+      if (day > 40) day -= 40;
+
+      const currentYear = new Date().getFullYear() % 100;
+      const fullYear = yearCode <= currentYear + 1 ? 2000 + yearCode : 1900 + yearCode;
+
+      const month = months[monthLetter];
+      const dateStr = `${fullYear}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+
+      // Codice catastale (posizioni 12-15)
+      const belfiore = cf.substring(11, 15);
+
+      return { dateStr, sex, belfiore, year: fullYear, month, day };
+    }
+
+    // ===== MODAL ENEA =====
+    document.getElementById("btnPreparaEmail").addEventListener("click", () => {
+      if (!selectedEsterna) return;
+      document.getElementById("modalEnea").classList.remove("hidden");
+      // Reset form
+      ["eneaCF","eneaCognome","eneaNome","eneaLuogoNascita","eneaProvNascita","eneaDataNascita",
+       "eneaResidenzaCitta","eneaResidenzaVia","eneaImmobileCitta","eneaImmobileVia",
+       "eneaFoglio","eneaParticella","eneaSubalterno","eneaDataInizio","eneaDataFine"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("eneaStessoIndirizzo").checked = false;
+      document.getElementById("eneaImmobileCitta").disabled = false;
+      document.getElementById("eneaImmobileVia").disabled = false;
+    });
+
+    document.getElementById("btnCloseEnea").addEventListener("click", () => {
+      document.getElementById("modalEnea").classList.add("hidden");
+    });
+    document.getElementById("btnAnnullaEnea").addEventListener("click", () => {
+      document.getElementById("modalEnea").classList.add("hidden");
+    });
+
+    // Checkbox stesso indirizzo
+    document.getElementById("eneaStessoIndirizzo").addEventListener("change", function() {
+      const checked = this.checked;
+      const citta = document.getElementById("eneaImmobileCitta");
+      const via = document.getElementById("eneaImmobileVia");
+      if (checked) {
+        citta.value = document.getElementById("eneaResidenzaCitta").value;
+        via.value = document.getElementById("eneaResidenzaVia").value;
+        citta.disabled = true;
+        via.disabled = true;
+      } else {
+        citta.disabled = false;
+        via.disabled = false;
+      }
+    });
+
+    // Sync residenza → immobile se checkbox attivo
+    ["eneaResidenzaCitta","eneaResidenzaVia"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        if (document.getElementById("eneaStessoIndirizzo").checked) {
+          document.getElementById("eneaImmobileCitta").value = document.getElementById("eneaResidenzaCitta").value;
+          document.getElementById("eneaImmobileVia").value = document.getElementById("eneaResidenzaVia").value;
+        }
+      });
+    });
+
+    // CF auto-fill (data + luogo di nascita)
+    let cfLookupTimeout = null;
+    document.getElementById("eneaCF").addEventListener("input", function() {
+      const parsed = parseCodiceFiscale(this.value);
+      const hint = document.getElementById("cfHint");
+
+      if (!parsed) {
+        hint.textContent = "Inserendo il CF vengono compilati data e luogo di nascita";
+        hint.classList.remove("text-emerald-600");
+        hint.classList.add("text-gray-400");
+        return;
+      }
+
+      // Data di nascita sempre
+      document.getElementById("eneaDataNascita").value = parsed.dateStr;
+      hint.textContent = `Data: ${parsed.day}/${parsed.month}/${parsed.year} • Codice: ${parsed.belfiore} — cerco comune…`;
+      hint.classList.remove("text-gray-400");
+      hint.classList.add("text-emerald-600");
+
+      // Debounce lookup luogo
+      clearTimeout(cfLookupTimeout);
+      cfLookupTimeout = setTimeout(() => lookupComuneDaBelfiore(parsed.belfiore, hint), 350);
+    });
+
+    async function lookupComuneDaBelfiore(belfiore, hintEl) {
+      if (!belfiore || belfiore.length !== 4) return;
+
+      // Nati all'estero (codice Z…)
+      if (belfiore.charAt(0) === "Z") {
+        hintEl.textContent = "Nato all'estero — inserisci manualmente il luogo";
+        return;
+      }
+
+      try {
+        // API pubblica Comuni-ITA
+        const url = `https://comuni-ita.nicolorebaioli.dev/v5/comuni?codiceCatastale=${encodeURIComponent(belfiore)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("API non disponibile");
+
+        const data = await res.json();
+        // L'API può restituire un array o un oggetto
+        let comune = null;
+        if (Array.isArray(data) && data.length > 0) {
+          comune = data[0];
+        } else if (data && data.nome) {
+          comune = data;
+        }
+
+        if (comune && comune.nome) {
+          document.getElementById("eneaLuogoNascita").value = comune.nome.toUpperCase();
+          if (comune.sigla || (comune.provincia && comune.provincia.sigla)) {
+            document.getElementById("eneaProvNascita").value = (comune.sigla || comune.provincia.sigla || "").toUpperCase();
+          }
+          hintEl.textContent = `Data e luogo compilati automaticamente (${comune.nome})`;
+        } else {
+          // Fallback: prova anche i comuni cessati
+          const urlCessati = `https://comuni-ita.nicolorebaioli.dev/v5/comuni/cessati?codiceCatastale=${encodeURIComponent(belfiore)}`;
+          const res2 = await fetch(urlCessati);
+          if (res2.ok) {
+            const data2 = await res2.json();
+            let c2 = Array.isArray(data2) && data2.length ? data2[0] : (data2 && data2.nome ? data2 : null);
+            if (c2 && c2.nome) {
+              document.getElementById("eneaLuogoNascita").value = c2.nome.toUpperCase();
+              if (c2.sigla) document.getElementById("eneaProvNascita").value = c2.sigla.toUpperCase();
+              hintEl.textContent = `Comune storico trovato: ${c2.nome}`;
+              return;
+            }
+          }
+          hintEl.textContent = `Codice ${belfiore} non trovato — inserisci il luogo a mano`;
+        }
+      } catch (err) {
+        console.warn("Lookup comune fallito:", err);
+        hintEl.textContent = "Impossibile recuperare il comune (rete) — inseriscilo a mano";
+      }
+    }
+
+    // ===== GENERA PDF + DOWNLOAD + EMAIL =====
+    document.getElementById("btnGeneraEnea").addEventListener("click", async () => {
+      // Validazione minima
+      const required = ["eneaCognome","eneaNome","eneaLuogoNascita","eneaDataNascita",
+                        "eneaResidenzaCitta","eneaResidenzaVia","eneaImmobileCitta","eneaImmobileVia",
+                        "eneaFoglio","eneaParticella","eneaSubalterno","eneaDataInizio","eneaDataFine"];
+      for (const id of required) {
+        if (!document.getElementById(id).value.trim()) {
+          showToast("Compila tutti i campi obbligatori");
+          return;
+        }
+      }
+
+      const dati = {
+        cognome: document.getElementById("eneaCognome").value.trim().toUpperCase(),
+        nome: document.getElementById("eneaNome").value.trim().toUpperCase(),
+        luogoNascita: document.getElementById("eneaLuogoNascita").value.trim().toUpperCase(),
+        provNascita: document.getElementById("eneaProvNascita").value.trim().toUpperCase(),
+        dataNascita: document.getElementById("eneaDataNascita").value,
+        cf: document.getElementById("eneaCF").value.trim().toUpperCase(),
+        residenzaCitta: document.getElementById("eneaResidenzaCitta").value.trim().toUpperCase(),
+        residenzaVia: document.getElementById("eneaResidenzaVia").value.trim().toUpperCase(),
+        immobileCitta: document.getElementById("eneaImmobileCitta").value.trim().toUpperCase(),
+        immobileVia: document.getElementById("eneaImmobileVia").value.trim().toUpperCase(),
+        foglio: document.getElementById("eneaFoglio").value.trim(),
+        particella: document.getElementById("eneaParticella").value.trim(),
+        subalterno: document.getElementById("eneaSubalterno").value.trim(),
+        dataInizio: document.getElementById("eneaDataInizio").value,
+        dataFine: document.getElementById("eneaDataFine").value
+      };
+
+      // 1. Genera PDF Atto di notorietà
+      try {
+        await generaAttoNotorioPDF(dati);
+        showToast("Atto di notorietà scaricato");
+      } catch (e) {
+        console.error(e);
+        showToast("Errore generazione Atto di notorietà");
+      }
+
+      // 2. Scarica dichiarazione costruttore
+      try {
+        await scaricaDichiarazioneCostruttore(selectedEsterna["Marca"]);
+      } catch (e) {
+        console.error(e);
+        showToast("Dichiarazione costruttore non trovata per questa marca");
+      }
+
+      // 3. Apri Outlook
+      apriOutlook(dati);
+
+      document.getElementById("modalEnea").classList.add("hidden");
+    });
+
+    function formatDateIT(iso) {
+      if (!iso) return "";
+      const [y,m,d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    async function generaAttoNotorioPDF(dati) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "mm", format: "a4" });
+      const pageW = 210;
+      let y = 18;
+
+      // Titolo
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.text("DICHIARAZIONE SOSTITUTIVA DELL’ATTO DI NOTORIETÀ", pageW/2, y, { align: "center" });
+      y += 6;
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "normal");
+      doc.text("(Art. 47 D.P.R. 28 dicembre 2000, n. 445)", pageW/2, y, { align: "center" });
+      y += 12;
+
+      doc.setFont("helvetica", "bold");
+      doc.text("Il/la sottoscritto/a:", 15, y);
+      y += 7;
+      doc.setFont("helvetica", "normal");
+      doc.text(`${dati.cognome}                                      ${dati.nome}`, 15, y);
+      y += 5;
+      doc.setFontSize(8);
+      doc.text("(cognome)                                                                    (nome)", 15, y);
+      y += 8;
+
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "bold");
+      doc.text("nato/a a:", 15, y);
+      y += 7;
+      doc.setFont("helvetica", "normal");
+      doc.text(`${dati.luogoNascita}          ${dati.provNascita}          ${formatDateIT(dati.dataNascita)}          ${dati.cf}`, 15, y);
+      y += 5;
+      doc.setFontSize(8);
+      doc.text("(luogo)                    (prov.)              (Data di nascita)                        (C.F.)", 15, y);
+      y += 8;
+
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "bold");
+      doc.text("residente in:", 15, y);
+      y += 7;
+      doc.setFont("helvetica", "normal");
+      doc.text(`${dati.residenzaCitta}                                      ${dati.residenzaVia}`, 15, y);
+      y += 5;
+      doc.setFontSize(8);
+      doc.text("(luogo)                                                                    (via/n.c.)", 15, y);
+      y += 10;
+
+      doc.setFontSize(9);
+      doc.setFont("helvetica", "normal");
+      const testoConsapevole = "Consapevole delle sanzioni penali richiamate dall’art. 76 del D.P.R. 445 del 28 dicembre 2000 per i casi di dichiarazioni non veritiere, di formazione o uso di atti falsi,";
+      const lines1 = doc.splitTextToSize(testoConsapevole, pageW - 30);
+      doc.text(lines1, 15, y);
+      y += lines1.length * 4.5 + 4;
+
+      const testoVista = "Vista la normativa in materia di detrazioni fiscali ed in particolare quanto concerne gli adempimenti previsti per richiedere la detrazione sulle spese di ristrutturazione";
+      const lines2 = doc.splitTextToSize(testoVista, pageW - 30);
+      doc.text(lines2, 15, y);
+      y += lines2.length * 4.5 + 6;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text("DICHIARA", pageW/2, y, { align: "center" });
+      y += 8;
+
+      doc.setFontSize(9);
+      doc.setFont("helvetica", "normal");
+      doc.text("- con riferimento alla unità immobiliare ubicata in:", 15, y);
+      y += 6;
+      doc.text(`${dati.immobileCitta}                                      ${dati.immobileVia}`, 15, y);
+      y += 5;
+      doc.setFontSize(8);
+      doc.text("(luogo)                                                                    (via/n.c.)", 15, y);
+      y += 7;
+
+      doc.setFontSize(9);
+      doc.text("riferimenti catastali:", 15, y);
+      y += 6;
+      doc.text(`Foglio: ${dati.foglio}          Particella: ${dati.particella}          Subalterno: ${dati.subalterno}`, 15, y);
+      y += 8;
+
+      doc.text("- che sono state sostenute spese per interventi di:", 15, y);
+      y += 6;
+      doc.setFont("helvetica", "bold");
+      doc.text("INSTALLAZIONE DI POMPA DI CALORE AD ALTA EFFICIENZA ENERGETICA", 15, y);
+      y += 5;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.text("(Descrizione sintetica delle opere/lavori realizzati)", 15, y);
+      y += 7;
+
+      doc.setFontSize(9);
+      doc.text(`ha avuto INIZIO in data: ${formatDateIT(dati.dataInizio)}`, 15, y);
+      y += 6;
+      doc.text(`ha avuto FINE in data: ${formatDateIT(dati.dataFine)}`, 15, y);
+      y += 10;
+
+      const testoNormativa = "Che l'articolo 16-bis comma 1, lettera h) del TUIR consente la detrazione del 50% anche per l'installazione di pompe di calore; Che la detrazione è possibile anche in assenza di una ristrutturazione edilizia vera e propria, o titolo abilitativo per manutenzione straordinaria ovvero, citando il decreto \"Le predette opere possono essere realizzate anche in assenza di opere edilizie propriamente dette, acquisendo idonea documentazione attestante il conseguimento di risparmi energetici in applicazione della normativa vigente in materia\". I prodotti installati sono in conformità a quanto prescritto dal Decreto requisiti minimi 26 giugno 2015 come da valori indicati nella scheda intervento.";
+      const lines3 = doc.splitTextToSize(testoNormativa, pageW - 30);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.text(lines3, 15, y);
+      y += lines3.length * 3.8 + 8;
+
+      const testoPrivacy = "Dichiaro di essere informato che, ai sensi e per gli effetti di cui all’art. 10 della legge 675/96 i dati personali da me forniti saranno trattati, anche con strumenti informatici, esclusivamente nell’ambito del procedimento per il quale la presente dichiarazione viene resa.";
+      const lines4 = doc.splitTextToSize(testoPrivacy, pageW - 30);
+      doc.text(lines4, 15, y);
+      y += lines4.length * 3.8 + 15;
+
+      doc.setFontSize(9);
+      doc.text("(luogo/data) ________________________", 15, y);
+      doc.text("Il/La dichiarante", 140, y);
+      y += 12;
+      doc.text("________________________________", 130, y);
+      y += 5;
+      doc.setFontSize(8);
+      doc.text("(firma per esteso e leggibile)", 135, y);
+
+      y += 12;
+      doc.setFontSize(7);
+      const nota = "La firma in calce non deve essere autenticata. Ai sensi dell’art. 38 D.P.R. 445 del 28 dicembre 2000, la dichiarazione è sottoscritta dall’interessato in presenza del dipendente addetto, ovvero sottoscritta e inviata all’ufficio competente, via fax, tramite un incaricato, oppure a mezzo posta, insieme alla fotocopia, non autenticata, di un documento di identità del dichiarante. La presente dichiarazione va conservata dal dichiarante ed esibita a richiesta degli uffici finanziari.";
+      const linesNota = doc.splitTextToSize(nota, pageW - 30);
+      doc.text(linesNota, 15, y);
+
+      const filename = `Atto_Notorio_${dati.cognome}_${dati.nome}.pdf`;
+      doc.save(filename);
+    }
+
+    async function scaricaDichiarazioneCostruttore(marca) {
+      if (!marca) return;
+      const marcaLower = marca.toLowerCase();
+
+      // Chiama API GitHub per listare i file nella cartella documenti
+      const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_DOCS_PATH}`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error("Impossibile leggere cartella documenti");
+
+      const files = await res.json();
+      if (!Array.isArray(files)) throw new Error("Risposta non valida");
+
+      // Cerca il file che contiene il nome della marca
+      const found = files.find(f => 
+        f.type === "file" && 
+        f.name.toLowerCase().includes(marcaLower) &&
+        f.name.toLowerCase().endsWith(".pdf")
+      );
+
+      if (!found) {
+        showToast(`Nessuna dichiarazione trovata per ${marca}`);
+        return;
+      }
+
+      // Scarica il file
+      const downloadUrl = found.download_url;
+      const a = document.createElement("a");
+      a.href = downloadUrl;
+      a.download = found.name;
+      a.target = "_blank";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      showToast(`Dichiarazione ${marca} in download`);
+    }
+
+    function apriOutlook(dati) {
+      const ora = new Date().getHours();
+      // Mattina e primo pomeriggio = Buongiorno, dal pomeriggio = Buonasera
+      const saluto = (ora >= 13 || ora < 5) ? "Buonasera" : "Buongiorno";
+
+      function toTitleCase(str) {
+      return (str || '').toLowerCase().split(' ').map(function(w) {
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      }).join(' ');
+    }
+    const oggetto = `Documentazione Enea ${toTitleCase(dati.cognome)} ${toTitleCase(dati.nome)}`;
+
+      const corpo = `${saluto},
+
+in allegato Le inviamo la documentazione ENEA relativa all’installazione dell’impianto di condizionamento.
+
+La preghiamo di verificare la correttezza dei dati riportati e di comunicarci eventuali discrepanze.
+
+Oltre alla scheda tecnica e alla notifica di consegna inviata al portale ENEA, Le alleghiamo anche alcuni documenti utili in caso di future richieste da parte dell’Agenzia delle Entrate.
+
+Può consegnare tutta la documentazione al Suo commercialista o al CAF, che provvederanno a richiedere le agevolazioni fiscali.
+
+In particolare:
+
+• l’Atto di notorietà contiene i riferimenti normativi secondo i quali l’intervento risulta detraibile anche in assenza di titolo abilitativo (es. manutenzione straordinaria in Comune). Si consiglia di conservarlo per eventuali controlli;
+• la dichiarazione del costruttore include diversi modelli, tra cui quello da Lei installato.
+
+Restiamo a disposizione per qualsiasi chiarimento.
+
+Cordiali saluti.`;
+
+      const mailto = `mailto:?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(corpo)}`;
+      window.location.href = mailto;
+    }
+
     // ===== ADMIN =====
     document.getElementById("btnAdmin").addEventListener("click", () => {
       document.getElementById("modalLogin").classList.remove("hidden");
@@ -1059,152 +1277,30 @@
       showToast("Dati aggiornati");
     });
 
-    // Form add
-    document.getElementById("btnShowAdd").addEventListener("click", () => {
-      document.getElementById("formAdd").classList.toggle("hidden");
-    });
-    document.getElementById("btnCancelAdd").addEventListener("click", () => {
-      document.getElementById("formAdd").classList.add("hidden");
-      clearAddForm();
-    });
-
-    function clearAddForm() {
-      addSelectedEsterna = null;
-      addUIs = [];
-      document.getElementById("addEsternaSearch").value = "";
-      document.getElementById("addSelectedEsterna").classList.add("hidden");
-      document.getElementById("addUiChips").innerHTML = "";
-      document.getElementById("addInternaInput").value = "";
-      ["addPotenza","addCop","addEer","addScop","addSeer","addSup","addDenom"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-    }
-
-    // Admin: cerca esterna
-    const addEsternaSearch = document.getElementById("addEsternaSearch");
-    const addEsternaSuggestions = document.getElementById("addEsternaSuggestions");
-    addEsternaSearch.addEventListener("input", () => {
-      const q = addEsternaSearch.value.trim().toLowerCase();
-      if (q.length < 1) { addEsternaSuggestions.classList.add("hidden"); return; }
-      const matches = esterne.filter(e =>
-        String(e["Marca"]||"").toLowerCase().includes(q) ||
-        String(e["Unità Esterna"]||"").toLowerCase().includes(q)
-      ).slice(0, 10);
-      addEsternaSuggestions.innerHTML = matches.map(e => `
-        <div class="suggestion-item px-4 py-2.5 cursor-pointer text-[15px]"
-             data-marca="${esc(e["Marca"])}" data-unita="${esc(e["Unità Esterna"])}">
-          ${e["Marca"]} · ${e["Unità Esterna"]}
-        </div>`).join("");
-      addEsternaSuggestions.classList.remove("hidden");
-    });
-    addEsternaSuggestions.addEventListener("click", e => {
-      const item = e.target.closest(".suggestion-item");
-      if (!item) return;
-      addSelectedEsterna = esterne.find(x => x["Marca"] === item.dataset.marca && x["Unità Esterna"] === item.dataset.unita);
-      addEsternaSearch.value = "";
-      addEsternaSuggestions.classList.add("hidden");
-      document.getElementById("addSelectedEsterna").textContent = `${addSelectedEsterna["Marca"]} ${addSelectedEsterna["Unità Esterna"]}`;
-      document.getElementById("addSelectedEsterna").classList.remove("hidden");
-    });
-
-    // Admin: aggiungi UI
-    document.getElementById("addInternaInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        const val = e.target.value.trim();
-        if (!val) return;
-        if (addUIs.length >= 5) { showToast("Massimo 5 unità interne"); return; }
-        addUIs.push(val);
-        e.target.value = "";
-        renderAddUIChips();
-      }
-    });
-    function renderAddUIChips() {
-      document.getElementById("addUiChips").innerHTML = addUIs.map((ui, i) => `
-        <span class="ui-chip">${ui}<button onclick="removeAddUI(${i})" class="hover:text-red-600">&times;</button></span>
-      `).join("");
-    }
-    window.removeAddUI = function(i) {
-      addUIs.splice(i, 1);
-      renderAddUIChips();
-    };
-
-    // Salva (ora permette anche 0 interne = solo esterna)
-    document.getElementById("btnSaveModel").addEventListener("click", async () => {
-      if (!addSelectedEsterna) {
-        showToast("Seleziona prima l’unità esterna");
-        return;
-      }
-
-      const model = {
-        "Marca": addSelectedEsterna["Marca"],
-        "Unità Esterna": addSelectedEsterna["Unità Esterna"],
-        "UI1": addUIs[0] || "",
-        "UI2": addUIs[1] || "",
-        "UI3": addUIs[2] || "",
-        "UI4": addUIs[3] || "",
-        "UI5": addUIs[4] || "",
-        "Potenza riscaldamento": document.getElementById("addPotenza").value,
-        "COP": document.getElementById("addCop").value,
-        "EER": document.getElementById("addEer").value,
-        "SCOP": document.getElementById("addScop").value,
-        "SEER": document.getElementById("addSeer").value,
-        "Denominazione": document.getElementById("addDenom").value,
-        "Inverter": document.getElementById("addInverter").value,
-        "Reversibile": document.getElementById("addReversibile").value,
-        "Superficie utile": document.getElementById("addSup").value
-      };
-
-      const res = await api("saveCombinazione", { model }, ADMIN_PASSWORD);
-      if (res.conflict) {
-        if (confirm("Combinazione già presente. Vuoi sovrascrivere?")) {
-          await api("overwriteCombinazione", { model, rowIndex: res.existing.rowIndex }, ADMIN_PASSWORD);
-          showToast("Combinazione aggiornata");
-        } else {
-          showToast("Operazione annullata");
-          return;
-        }
-      } else if (res.success) {
-        showToast("Combinazione salvata");
-      } else {
-        showToast(res.error || "Errore");
-        return;
-      }
-      clearAddForm();
-      document.getElementById("formAdd").classList.add("hidden");
-      await loadData();
-    });
-
     // Chiudi suggerimenti
     document.addEventListener("click", e => {
       if (!e.target.closest("#searchEsterna") && !e.target.closest("#suggestionsEsterna"))
         suggestionsEsterna.classList.add("hidden");
       if (!e.target.closest("#searchInterna") && !e.target.closest("#suggestionsInterna"))
         suggestionsInterna.classList.add("hidden");
-      if (!e.target.closest("#addEsternaSearch") && !e.target.closest("#addEsternaSuggestions"))
-        addEsternaSuggestions.classList.add("hidden");
     });
 
-    // Ricarica quando si torna sulla scheda (es. dopo aver modificato il foglio Google)
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") refreshIfStale();
     });
 
-    // ===== GUIDE / DOCS =====
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove("hidden");
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.add("hidden");
-    }
-    document.getElementById("btnHelpUser").addEventListener("click", () => openModal("modalHelpUser"));
-    document.getElementById("btnCloseHelpUser").addEventListener("click", () => closeModal("modalHelpUser"));
-    document.getElementById("btnCloseHelpUser2").addEventListener("click", () => closeModal("modalHelpUser"));
-    document.getElementById("btnHelpAdmin").addEventListener("click", () => openModal("modalHelpAdmin"));
-    document.getElementById("btnCloseHelpAdmin").addEventListener("click", () => closeModal("modalHelpAdmin"));
-    document.getElementById("btnCloseHelpAdmin2").addEventListener("click", () => closeModal("modalHelpAdmin"));
+    // Guide
+    document.getElementById("btnHelpUser").addEventListener("click", () => {
+      document.getElementById("modalHelpUser").classList.remove("hidden");
+    });
+    document.getElementById("btnCloseHelpUser").addEventListener("click", () => {
+      document.getElementById("modalHelpUser").classList.add("hidden");
+    });
+    document.getElementById("btnCloseHelpUser2").addEventListener("click", () => {
+      document.getElementById("modalHelpUser").classList.add("hidden");
+    });
 
+    // Avvio
     loadData(true);
   </script>
 </body>
